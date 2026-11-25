@@ -29,8 +29,9 @@ jobs:
         with:
           ref: ${{ inputs.tag }}
           # zgui-core / zpwr-file-browser / zpwr-clip-engine are private: the default
-          # GITHUB_TOKEN cannot clone them (same secret the sibling app repos use).
-          token: ${{ secrets.SUBMODULES_PAT }}
+          # GITHUB_TOKEN cannot clone them. zwire has no SUBMODULES_PAT (the secret the
+          # sibling app repos use), so the checkout falls back to HOMEBREW_TAP_TOKEN.
+          token: ${{ secrets.SUBMODULES_PAT || secrets.HOMEBREW_TAP_TOKEN }}
           submodules: recursive
           fetch-depth: 0
 
